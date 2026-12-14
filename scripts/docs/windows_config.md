@@ -226,3 +226,35 @@ Windows stores themes and wallpapers in different system directories depending o
 1. Press `Win + R` to open the **Run** dialog box.
 2. Paste any of the paths above (such as `%LocalAppData%\Microsoft\Windows\Themes`) and press **Enter**.
 3. _(Tip: Enable **View** > **Show** > **Hidden items** in File Explorer if you are browsing manually to `AppData`.)_
+
+## Windows repair tools
+
+Built-in Windows repair tools used together to fix missing or corrupted system files that cause crashes, freezing, odd errors, or failed Windows updates.
+
+```cmd
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+
+What each command does:
+
+- DISM /Online /Cleanup-Image /RestoreHealth repairs the underlying Windows image (the "component store" Windows uses to supply and restore system files), pulling clean replacements from Windows Update if needed.
+- sfc /scannow (System File Checker) scans protected Windows system files and replaces corrupted or missing ones using the healthy copies in that image.
+
+## Cleanup Windows Update Cache
+
+To clean up C:\Windows\SoftwareDistribution in Windows 11, stop the Windows Update and BITS services so files aren't locked, delete or rename the folder (or just its Download subfolder), and restart the services so Windows recreates a fresh cache.
+
+```cmd
+net stop wuauserv
+net stop bits
+```
+
+Rename (add a .old) or remove the folder C:\Windows\SoftwareDistribution then restart the services
+
+```cmd
+net start bits
+net start wuauserv
+```
+
+Restart your PC.
